@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perihelion Ledger — 36 Systems, 144 Sites, 60 Relics, 90 Days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark">PL</div>
+    <div>
+      <h1>PERIHELION LEDGER</h1>
+      <p>Slingshot 36 systems · chart 144 sites · recover 60 relics in 90 days</p>
+    </div>
+  </div>
+  <div id="resources" aria-label="Ship resources"></div>
+  <div class="top-actions">
+    <button id="btn-help" type="button">How to play</button>
+    <button id="btn-sound" type="button">Sound on</button>
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-restart" type="button">New voyage</button>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage-card">
+    <div id="stage-head">
+      <div>
+        <h2 id="stage-title">Star chart — the Perihelion Reach</h2>
+        <p id="stage-sub">Click a lit system to plot a slingshot. Gold rings are contracts, violet diamonds are relic signals.</p>
+      </div>
+      <div id="objective"></div>
+    </div>
+    <div id="stage-wrap">
+      <canvas id="stage" width="920" height="560"></canvas>
+      <div id="banner" hidden></div>
+    </div>
+    <nav id="tabs" aria-label="Game views">
+      <button data-view="chart" class="tab active" type="button">1 Star chart</button>
+      <button data-view="surface" class="tab" type="button">2 Rover surface</button>
+      <button data-view="codex" class="tab" type="button">3 Atlas &amp; codex</button>
+      <button data-view="yard" class="tab" type="button">4 Refit yard</button>
+    </nav>
+    <div id="route-bar"></div>
+  </section>
+
+  <aside id="side">
+    <section class="panel" id="system-panel"></section>
+    <section class="panel" id="contracts-panel"></section>
+    <section class="panel grow" id="log-panel">
+      <h3>Discovery log</h3>
+      <ol id="log"></ol>
+    </section>
+  </aside>
+</main>
+
+<div id="modal" hidden>
+  <div id="modal-card">
+    <h2>How to play — Perihelion Ledger</h2>
+    <p>You captain the survey brig <b>Ledger</b>. In <b>90 days</b>, chart as many of the <b>36 systems</b> and <b>144 sites</b> as you can and recover <b>60 relics</b> before the Reach closes.</p>
+    <ul>
+      <li><b>Plot:</b> click a reachable system. Longer legs burn more fuel; a gravity slingshot past a giant refunds fuel but risks hull in a storm.</li>
+      <li><b>Scan (S)</b> before you land: scans reveal sites, relic signals and storm odds for 1 day.</li>
+      <li><b>Land (L)</b> and drive the rover with <b>W A S D / arrow keys</b>. Collect samples and relics, avoid fissures, return to the lander before battery runs out.</li>
+      <li><b>Contracts</b> pay credits for charting named regions. Spend credits in the <b>refit yard</b> on tanks, plating, scanners and rover batteries.</li>
+      <li><b>Win</b> by recovering 60 relics, or by charting all 36 systems. <b>Lose</b> if hull reaches 0 or day 90 ends first.</li>
+    </ul>
+    <p>Keys: 1–4 switch views · S scan · L land / launch · Space pause · M mute.</p>
+    <button id="btn-close-modal" type="button">Begin the voyage</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
